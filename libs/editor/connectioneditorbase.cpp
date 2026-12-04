@@ -151,8 +151,9 @@ NMVariantMapMap ConnectionEditorBase::setting() const
             }
 
             if (securitySetting->keyMgmt() == NetworkManager::WirelessSecuritySetting::SAE
-                && wirelessSetting->mode() == NetworkManager::WirelessSetting::Adhoc) {
-                // Ad-Hoc settings as specified by the supplicant
+                && (wirelessSetting->mode() == NetworkManager::WirelessSetting::Adhoc
+                    || wirelessSetting->mode() == NetworkManager::WirelessSetting::Ap)) {
+                // SAE AP and Ad-Hoc settings as specified by the supplicant
                 // Proto
                 QList<NetworkManager::WirelessSecuritySetting::WpaProtocolVersion> protoVersions = securitySetting->proto();
                 protoVersions << NetworkManager::WirelessSecuritySetting::Rsn;
